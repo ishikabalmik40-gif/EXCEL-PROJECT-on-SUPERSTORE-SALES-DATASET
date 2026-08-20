@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperStore US 2015 - Executive Performance & Diagnostic Report</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/dracula.min.css" id="theme">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-card: #282a36;
+            --accent-green: #50fa7b;
+            --accent-red: #ff5555;
+            --accent-blue: #8be9fd;
+            --accent-yellow: #f1fa8c;
+            --accent-purple: #bd93f9;
+        }
+
+        .reveal {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        .reveal h1, .reveal h2, .reveal h3 {
+            text-transform: none;
+            font-weight: 700;
+        }
+
+        .reveal h2 {
+            color: var(--accent-blue);
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        .kpi-title {
+            font-size: 0.55em;
+            color: #a0a0a0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .kpi-value {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .kpi-sub {
+            font-size: 0.45em;
+            margin-top: 5px;
+        }
+
+        .text-green { color: var(--accent-green) !important; }
+        .text-red { color: var(--accent-red) !important; }
+        .text-yellow { color: var(--accent-yellow) !important; }
+        .text-purple { color: var(--accent-purple) !important; }
+
+        .chart-container {
+            position: relative;
+            height: 380px;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .bullet-list {
+            text-align: left;
+            font-size: 0.65em;
+            line-height: 1.6;
+        }
+
+        .bullet-list li {
+            margin-bottom: 12px;
+        }
+
+        .highlight-box {
+            background: rgba(255, 85, 85, 0.15);
+            border-left: 4px solid var(--accent-red);
+            padding: 12px 18px;
+            border-radius: 4px;
+            font-size: 0.6em;
+            text-align: left;
+            margin-top: 15px;
+        }
+
+        .success-box {
+            background: rgba(80, 250, 123, 0.15);
+            border-left: 4px solid var(--accent-green);
+            padding: 12px 18px;
+            border-radius: 4px;
+            font-size: 0.6em;
+            text-align: left;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="reveal">
+    <div class="slides">
+
+        <section>
+            <h1 style="font-size: 2.2em; color: var(--accent-blue);">SuperStore US 2015</h1>
+            <h3 style="font-size: 1.1em; color: #f8f8f2; opacity: 0.8;">Executive Performance & Profit Diagnostic Report</h3>
+            <p style="font-size: 0.6em; color: #6272a4; margin-top: 40px;">Prepared by Senior Business Analyst</p>
+        </section>
+
+        <section>
+            <h2>Executive Performance Summary</h2>
+            <div class="card-grid">
+                <div class="kpi-card">
+                    <div class="kpi-title">Total Sales Revenue</div>
+                    <div class="kpi-value">$1,924,338</div>
+                    <div class="kpi-sub text-green">1,952 Total Orders</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Total Net Profit</div>
+                    <div class="kpi-value text-green">$224,078</div>
+                    <div class="kpi-sub text-green">11.64% Overall Margin</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Avg Order Value</div>
+                    <div class="kpi-value">$985.83</div>
+                    <div class="kpi-sub">Avg Unit Price: $54.10</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Top Profit Sub-Category</div>
+                    <div class="kpi-value text-purple">Binders</div>
+                    <div class="kpi-sub text-green">$59.3K Profit (31.9% Margin)</div>
+                </div>
+            </div>
+            <div class="highlight-box">
+                <strong>Core Business Finding:</strong> Top-line sales performance is healthy ($1.92M), but overall profitability is constrained by severe regional drag in the South, steep margin erosion on discounts exceeding 5%, and unprofitable product lines like Tables (-$7.2K loss).
+            </div>
+        </section>
+
+        <section>
+            <h2>Regional Performance Breakdown</h2>
+            <div class="two-col">
+                <div class="chart-container">
+                    <canvas id="regionChart"></canvas>
+                </div>
+                <div>
+                    <ul class="bullet-list">
+                        <li><strong class="text-green">Central Region:</strong> Highest profit margin at <strong>17.26%</strong> ($77.4K profit on $448.3K sales).</li>
+                        <li><strong class="text-blue">East & West Regions:</strong> Dominant revenue drivers contributing combined <strong>58.1% of total sales</strong> with consistent ~14.4% margins.</li>
+                        <li><strong class="text-red">South Region Critical Drag:</strong> Generated <strong>-$14,424 in Net Loss</strong> (-4.04% margin) on $357.1K sales.</li>
+                        <li><strong class="text-yellow">North Region:</strong> $0.00 logged — requires operational audit to verify logging pipeline vs. market expansion potential.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Sub-Category Profitability Divergence</h2>
+            <div class="two-col">
+                <div>
+                    <ul class="bullet-list">
+                        <li><strong class="text-green">Top Margin Champions:</strong>
+                            <ul>
+                                <li><strong>Binders & Accessories:</strong> $59.3K profit (31.9% margin)</li>
+                                <li><strong>Copiers & Fax:</strong> $24.0K profit (24.2% margin)</li>
+                                <li><strong>Telephones & Comm:</strong> $40.8K profit (20.5% margin)</li>
+                            </ul>
+                        </li>
+                        <li style="margin-top: 15px;"><strong class="text-red">Bottom Line Loss Drivers:</strong>
+                            <ul>
+                                <li><strong>Tables:</strong> -$7,240 Net Loss (3.7% loss margin on $193.8K sales)</li>
+                                <li><strong>Rubber Bands:</strong> -$1,545 Net Loss (-86.3% margin)</li>
+                                <li><strong>Scissors & Trimmers:</strong> -$1,291 Net Loss (-19.1% margin)</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="chart-container">
+                    <canvas id="subCatChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Discount Cliff: Profit Margin Erosion</h2>
+            <div class="two-col">
+                <div class="chart-container">
+                    <canvas id="discountChart"></canvas>
+                </div>
+                <div>
+                    <ul class="bullet-list">
+                        <li><strong class="text-green">0% – 5% Discount Range:</strong> Yields optimal profitability with margins averaging <strong>15.6% – 16.2%</strong> ($186.5K combined profit).</li>
+                        <li><strong class="text-red">The 5% Threshold Cliff:</strong> Increasing discounts to <strong>5% – 10%</strong> causes profit margins to plunge down to <strong>5.00%</strong>.</li>
+                        <li><strong class="text-red">Deep Discounting Danger (>10%):</strong> Orders discounted beyond 10% immediately become unprofitable (-11.5% to -32.7% margin).</li>
+                    </ul>
+                    <div class="highlight-box">
+                        <strong>Governance Rule:</strong> Enforce strict approval controls for any price discounts exceeding 5%.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Executive Strategic Recommendations</h2>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 30px;">
+                <div class="kpi-card" style="text-align: left;">
+                    <div class="kpi-title text-red">1. Southern Turnaround</div>
+                    <p style="font-size: 0.55em; color: #f8f8f2; line-height: 1.5;">
+                        • Cap regional discounts at 5%.<br>
+                        • Renegotiate local Delivery Truck freight logistics costs.<br>
+                        • Delist or adjust baseline pricing on negative-margin items in the South.
+                    </p>
+                </div>
+                <div class="kpi-card" style="text-align: left;">
+                    <div class="kpi-title text-green">2. Portfolio Optimization</div>
+                    <p style="font-size: 0.55em; color: #f8f8f2; line-height: 1.5;">
+                        • Reallocate marketing spend toward high-margin lines (Binders, Phones, Copiers).<br>
+                        • Restructure pricing strategy for Tables to absorb freight overhead.
+                    </p>
+                </div>
+                <div class="kpi-card" style="text-align: left;">
+                    <div class="kpi-title text-blue">3. Discount Controls</div>
+                    <p style="font-size: 0.55em; color: #f8f8f2; line-height: 1.5;">
+                        • Lock automated system discounting at a maximum of 5%.<br>
+                        • Require executive sign-off for enterprise client discounts above 8%.
+                    </p>
+                </div>
+            </div>
+            <div class="success-box" style="margin-top: 25px; text-align: center;">
+                <strong>Expected Impact:</strong> Eliminating Southern loss drag and capping discounts at 5% will immediately lift overall corporate profit margins from <strong>11.64% to ~15.2%</strong>.
+            </div>
+        </section>
+
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+<script>
+    Reveal.initialize({
+        controls: true,
+        progress: true,
+        center: true,
+        hash: true,
+        transition: 'slide',
+        width: 1100,
+        height: 700
+    });
+
+    // Chart Formatting & Initialization
+    Chart.defaults.color = '#f8f8f2';
+    Chart.defaults.font.family = 'Segoe UI, sans-serif';
+
+    // Slide 3: Regional Chart
+    const ctxRegion = document.getElementById('regionChart').getContext('2d');
+    new Chart(ctxRegion, {
+        type: 'bar',
+        data: {
+            labels: ['Central', 'East', 'West', 'South'],
+            datasets: [
+                {
+                    label: 'Sales ($)',
+                    data: [448284.70, 592171.49, 526776.57, 357105.12],
+                    backgroundColor: 'rgba(139, 233, 253, 0.7)',
+                    borderColor: '#8be9fd',
+                    borderWidth: 1
+                },
+                {
+                    label: 'Profit ($)',
+                    data: [77365.47, 85291.40, 75844.79, -14424.05],
+                    backgroundColor: [
+                        'rgba(80, 250, 123, 0.8)',
+                        'rgba(80, 250, 123, 0.8)',
+                        'rgba(80, 250, 123, 0.8)',
+                        'rgba(255, 85, 85, 0.8)'
+                    ],
+                    borderColor: ['#50fa7b', '#50fa7b', '#50fa7b', '#ff5555'],
+                    borderWidth: 1
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'top' },
+                title: { display: true, text: 'Sales vs. Profit by Region', color: '#f8f8f2' }
+            },
+            scales: {
+                y: { grid: { color: 'rgba(255,255,255,0.1)' } },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+
+    // Slide 4: Sub-Category Profitability Chart
+    const ctxSubCat = document.getElementById('subCatChart').getContext('2d');
+    new Chart(ctxSubCat, {
+        type: 'bar',
+        indexAxis: 'y',
+        data: {
+            labels: ['Binders', 'Chairs', 'Telephones', 'Copiers', 'Tables'],
+            datasets: [{
+                label: 'Total Profit ($)',
+                data: [59296.39, 48695.84, 40790.51, 23990.21, -7240.07],
+                backgroundColor: [
+                    'rgba(80, 250, 123, 0.8)',
+                    'rgba(80, 250, 123, 0.8)',
+                    'rgba(80, 250, 123, 0.8)',
+                    'rgba(80, 250, 123, 0.8)',
+                    'rgba(255, 85, 85, 0.8)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                title: { display: true, text: 'Key Sub-Category Profit Drivers & Outliers', color: '#f8f8f2' }
+            },
+            scales: {
+                x: { grid: { color: 'rgba(255,255,255,0.1)' } },
+                y: { grid: { display: false } }
+            }
+        }
+    });
+
+    // Slide 5: Discount Impact Chart
+    const ctxDiscount = document.getElementById('discountChart').getContext('2d');
+    new Chart(ctxDiscount, {
+        type: 'line',
+        data: {
+            labels: ['0-2%', '2-5%', '5-10%', '10-20%', '>20%'],
+            datasets: [{
+                label: 'Profit Margin %',
+                data: [16.20, 15.61, 5.00, -32.65, -11.54],
+                borderColor: '#ff79c6',
+                backgroundColor: 'rgba(255, 121, 198, 0.2)',
+                fill: true,
+                tension: 0.3,
+                pointRadius: 6,
+                pointBackgroundColor: ['#50fa7b', '#50fa7b', '#f1fa8c', '#ff5555', '#ff5555']
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                title: { display: true, text: 'Profit Margin % by Discount Band', color: '#f8f8f2' }
+            },
+            scales: {
+                y: { 
+                    grid: { color: 'rgba(255,255,255,0.1)' },
+                    title: { display: true, text: 'Profit Margin (%)', color: '#a0a0a0' }
+                },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
